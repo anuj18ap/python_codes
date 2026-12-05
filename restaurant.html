@@ -1,0 +1,78 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurant List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1 class="title">Medium-Budget Restaurants</h1>
+
+    <div class="area-box">
+        <h2>Andheri West</h2>
+        <ul>
+            <li>Spice Hub – ₹500-700</li>
+            <li>Food Garage – ₹400-600</li>
+            <li>Urban Tadka – ₹600-800</li>
+        </ul>
+    </div>
+
+    <div class="area-box">
+        <h2>Bandra</h2>
+        <ul>
+            <li>Grill House – ₹500-700</li>
+            <li>Bistro Café – ₹400-650</li>
+        </ul>
+    </div>
+
+    <div class="area-box">
+        <h2>Dadar</h2>
+        <ul>
+            <li>Golden Spoon – ₹450-650</li>
+            <li>Taste Point – ₹500-700</li>
+            <li>Food Planet – ₹550-750</li>
+        </ul>
+    </div>
+
+</body>
+</html>
+👉 CSS (style.css)
+Agar aap alag file nahi banana chahte, to <style> ke andar bhi likh sakte hain.
+
+css
+Copy code
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f1f1;
+    margin: 0;
+    padding: 20px;
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.area-box {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.area-box h2 {
+    margin-top: 0;
+    color: #444;
+}
+
+.area-box ul {
+    list-style-type: disc;
+    padding-left: 20px;
+}
+
+.area-box li {
+    margin-bottom: 8px;
+    font-size: 16px;
+}

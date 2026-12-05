@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Pizza Menu - Food Bite</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#fff7f2;
+    position:relative;
+}
+
+
+/* Blur Background */
+
+body::before{
+
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+
+    background-image:url("https://images.unsplash.com/photo-1513104890138-7c749659a591");
+
+    background-size:cover;
+    background-position:center;
+
+    filter:blur(8px);
+    opacity:0.25;
+
+    z-index:-1;
+
+}
+
+
+/* Header */
+
+.header{
+
+    text-align:center;
+    padding:30px;
+    color:#d85b35;
+    font-size:35px;
+    font-weight:bold;
+
+}
+
+
+/* 3 Column */
+
+.container{
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+    padding:40px;
+
+}
+
+
+/* Card */
+
+.card{
+
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 5px 15px gray;
+
+}
+
+
+
+.card img{
+
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:15px;
+
+}
+
+
+
+.card h2{
+
+    color:#333;
+
+}
+
+
+
+.price{
+
+    color:#d85b35;
+    font-size:20px;
+    font-weight:bold;
+
+}
+
+
+
+button{
+
+    background:#d85b35;
+    color:white;
+    border:none;
+    padding:12px 30px;
+    border-radius:10px;
+    cursor:pointer;
+
+}
+
+
+
+/* Mobile */
+
+@media(max-width:700px){
+
+.container{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="header">
+
+🍕 FOOD BITE PIZZA MENU 🍕
+
+</div>
+
+
+
+<div class="container">
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38">
+<h2>Margherita Pizza</h2>
+<p class="price">₹199</p>
+<button>Order Now</button>
+</div>
+
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1566843972142-a7fcb70de55a">
+<h2>Cheese Pizza</h2>
+<p class="price">₹249</p>
+<button>Order Now</button>
+</div>
+
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002">
+<h2>Farmhouse Pizza</h2>
+<p class="price">₹299</p>
+<button>Order Now</button>
+</div>
+
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3">
+<h2>Paneer Pizza</h2>
+<p class="price">₹329</p>
+<button>Order Now</button>
+</div>
+
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1628840042765-356cda07504e">
+<h2>Veggie Pizza</h2>
+<p class="price">₹279</p>
+<button>Order Now</button>
+</div>
+
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38">
+<h2>Cheese Burst Pizza</h2>
+<p class="price">₹399</p>
+<button>Order Now</button>
+</div>
+
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591">
+<h2>Italian Pizza</h2>
+<p class="price">₹359</p>
+<button>Order Now</button>
+</div>
+
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1566843972142-a7fcb70de55a">
+<h2>Mexican Pizza</h2>
+<p class="price">₹379</p>
+<button>Order Now</button>
+</div>
+
+
+</div>
+
+
+</body>
+</html>

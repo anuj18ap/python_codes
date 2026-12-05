@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Food Bite - Order Confirmed</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fff3e8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            width: 90%;
+            max-width: 450px;
+            padding: 35px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #0002;
+        }
+
+        .success {
+            font-size: 70px;
+            color: #28a745;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #d95716;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #555;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .order-details {
+            background: #fff3e8;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 10px;
+        }
+
+        .order-details p {
+            margin: 10px 0;
+        }
+
+        .amount {
+            color: #d95716;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        button {
+            background: #d95716;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            font-size: 17px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        button:hover {
+            background: #a83d0b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="success">✔</div>
+
+    <h1>Order Confirmed!</h1>
+
+    <p>
+        Thank you for ordering with Food Bite.
+        Your order has been placed successfully.
+    </p>
+
+    <div class="order-details">
+
+        <p>
+            <b>Order ID:</b>
+            <span id="orderId"></span>
+        </p>
+
+        <p>
+            <b>Total Amount:</b>
+            <span class="amount" id="amount">₹00</span>
+        </p>
+
+        <p>
+            Your delicious food is on its way!
+        </p>
+
+    </div>
+
+    <button onclick="goHome()">
+        Continue to Home
+    </button>
+
+</div>
+
+<script>
+
+let total = localStorage.getItem("foodBiteTotal");
+
+document.getElementById("amount").innerText =
+    "₹" + (total || "00");
+
+let orderId = "FB" + Math.floor(100000 + Math.random() * 900000);
+
+document.getElementById("orderId").innerText = orderId;
+
+function goHome() {
+    window.location.href = "menu.html";
+}
+
+</script>
+
+</body>
+</html>

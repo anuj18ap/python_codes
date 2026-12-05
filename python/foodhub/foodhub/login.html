@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Food Bite Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #111;
+            overflow: hidden;
+        }
+
+        /* ================= FOOD BACKGROUND ================= */
+
+        .food-bg {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 8px;
+    filter: blur(3px);
+    transform: scale(1.02);
+    opacity: 1;
+    z-index: 0;
+}
+
+        .food-bg div {
+            min-height: 33vh;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .pizza {
+            background-image: url(
+                "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80"
+            );
+        }
+
+        .burger {
+            background-image: url(
+                "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80"
+            );
+        }
+
+        .sandwich {
+            background-image: url(
+                "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=80"
+            );
+        }
+
+        .fries {
+            background-image: url(
+                "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80"
+            );
+        }
+
+        .drink {
+            background-image: url(
+                "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=800&q=80"
+            );
+        }
+
+        .food-bg div:nth-child(6) {
+            background-image: url(
+                "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80"
+            );
+        }
+
+        /* Dark overlay */
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 1;
+        }
+
+        /* ================= LOGIN CARD ================= */
+
+        .login-card {
+            position: relative;
+            z-index: 2;
+            width: 400px;
+            padding: 38px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 25px;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        /* ================= LOGO ================= */
+
+        .logo {
+            font-size: 40px;
+            font-weight: bold;
+            color: #ffcc00;
+            letter-spacing: 2px;
+        }
+
+        .tagline {
+            color: white;
+            font-size: 14px;
+            margin: 8px 0 25px;
+        }
+
+        /* ================= INPUT ================= */
+
+        .input-box {
+            position: relative;
+            margin: 16px 0;
+        }
+
+        .input-box .icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 19px;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: none;
+            outline: none;
+            border-radius: 12px;
+            background: white;
+            font-size: 15px;
+        }
+
+        .input-box input:focus {
+            box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.5);
+        }
+
+        /* ================= LOGIN BUTTON ================= */
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 12px;
+            background: #ffb300;
+            color: #111;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+
+            display:block;
+            text-decoration:none; 
+        }
+
+        .login-btn:hover {
+            background: #ffd000;
+            transform: translateY(-2px);
+        }
+
+        /* ================= OR ================= */
+
+        .or {
+            color: white;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .or::before,
+        .or::after {
+            content: "";
+            height: 1px;
+            background: rgba(255, 255, 255, 0.5);
+            flex: 1;
+        }
+
+        /* ================= GOOGLE ================= */
+
+        .google-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 12px;
+            background: white;
+            color: #333;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .google-icon {
+            font-size: 22px;
+            font-weight: bold;
+            color: #4285F4;
+        }
+
+        .google-btn:hover {
+            background: #f1f1f1;
+        }
+
+        /* ================= EMAIL ICON ================= */
+
+        .email-option {
+            margin-top: 18px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .email-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: white;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 22px;
+            cursor: pointer;
+
+            box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+        }
+
+        .email-icon:hover {
+            transform: scale(1.08);
+            background: #fff4c2;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .forgot {
+            display: block;
+            margin-top: 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .signup {
+            margin-top: 20px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .signup a {
+            color: #ffcc00;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media(max-width: 600px) {
+
+            .login-card {
+                width: 90%;
+                padding: 30px 25px;
+            }
+
+            .logo {
+                font-size: 32px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= FOOD BACKGROUND ================= -->
+
+    <div class="food-bg">
+        <div class="pizza"></div>
+        <div class="burger"></div>
+        <div class="sandwich"></div>
+        <div class="fries"></div>
+        <div class="drink"></div>
+        <div></div>
+    </div>
+
+
+    <!-- ================= LOGIN ================= -->
+
+    <div class="login-card">
+
+        <div class="logo">
+            🍴 FOOD BITE
+        </div>
+
+        <div class="tagline">
+            Delicious food, just one click away!
+        </div>
+               <form action="/foodbite/menu.html"method="GET"> 
+
+        <!-- PHONE / USERNAME -->
+
+        <div class="input-box">
+            <span class="icon">📱</span>
+
+            <input
+                type="text"
+                name="username" 
+                placeholder="Phone Number or Username"
+                required
+            >
+        </div>
+
+
+        <!-- PASSWORD -->
+
+        <div class="input-box">
+            <span class="icon">🔒</span>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Password"
+                required
+            >
+        </div>
+
+
+        <!-- LOGIN -->
+
+    <button
+    type="button"
+    class="login-btn"
+    onclick="window.location.href='/foodbite/menu.html'">
+    LOGIN
+</button>
+   </form>
+
+
+        <!-- OR -->
+
+        <div class="or">
+            OR
+        </div>
+
+
+        <!-- GOOGLE -->
+
+        <button class="google-btn">
+            <span class="google-icon">G</span>
+
+            Continue with Google
+        </button>
+
+
+        <!-- SEPARATE EMAIL ICON -->
+
+        <div class="email-option">
+
+            <div class="email-icon" title="Continue with Email">
+                ✉️
+            </div>
+
+        </div>
+
+
+        <!-- FORGOT PASSWORD -->
+
+        <a href="#" class="forgot">
+            Forgot Password?
+        </a>
+
+
+        <!-- SIGN UP -->
+
+        <div class="signup">
+
+            Don't have an account?
+
+            <a href="#">
+                Create Account
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

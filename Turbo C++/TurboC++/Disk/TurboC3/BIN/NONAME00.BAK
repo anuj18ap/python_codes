@@ -1,0 +1,25 @@
+#include<stdio.h>
+#include<conio.h>
+void main()
+{
+       int n;
+       clrscr();
+       printf("enter any number :");
+       scanf("%d",&n);
+       if(n%2==0)
+       {
+	     if(n==0)
+	     {
+		    printf("\n your number is zero");
+	     }
+      }
+      {
+		    printf("\n your number is even");
+	      }
+      }
+      else
+      {
+		   printf("\n your number is odd");
+      }
+      getch();
+}

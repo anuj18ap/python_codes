@@ -1,0 +1,13 @@
+<html>
+<head>
+      <title>website</title>
+      <style>
+            body{
+                 font-family:arial;
+                 background-color:#f4f4f4;
+                 text-align:center;
+                 padding
+</style>
+</head>
+</html> 
+                      	 	

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>French Fries Menu - Food Bite</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#fff7f2;
+    position:relative;
+}
+
+
+/* Blur Background */
+
+body::before{
+
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+
+    background-image:url("https://images.unsplash.com/photo-1573080496219-bb080dd4f877");
+
+    background-size:cover;
+    background-position:center;
+
+    filter:blur(8px);
+    opacity:0.25;
+
+    z-index:-1;
+
+}
+
+
+/* Header */
+
+.header{
+
+    text-align:center;
+    padding:30px;
+    color:#d85b35;
+    font-size:35px;
+    font-weight:bold;
+
+}
+
+
+/* 3 Column */
+
+.container{
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+    padding:40px;
+
+}
+
+
+/* Card */
+
+.card{
+
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 5px 15px gray;
+
+}
+
+
+
+.card img{
+
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:15px;
+
+}
+
+
+
+.card h2{
+
+    color:#333;
+
+}
+
+
+
+.price{
+
+    color:#d85b35;
+    font-size:20px;
+    font-weight:bold;
+
+}
+
+
+
+button{
+
+    background:#d85b35;
+    color:white;
+    border:none;
+    padding:12px 30px;
+    border-radius:10px;
+    cursor:pointer;
+
+}
+
+
+
+/* Mobile */
+
+@media(max-width:700px){
+
+.container{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="header">
+
+🍟 FOOD BITE FRENCH FRIES MENU 🍟
+
+</div>
+
+
+
+<div class="container">
+
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877">
+<h2>Classic French Fries</h2>
+<p class="price">₹99</p>
+<button>Order Now</button>
+</div>
+
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d">
+<h2>Cheese Fries</h2>
+<p class="price">₹149</p>
+<button>Order Now</button>
+</div>
+
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1576777647209-e8733d7b851d">
+<h2>Peri Peri Fries</h2>
+<p class="price">₹129</p>
+<button>Order Now</button>
+</div>
+
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1585109649139-366815a0d713">
+<h2>Loaded Fries</h2>
+<p class="price">₹199</p>
+<button>Order Now</button>
+</div>
+
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1518013431117-eb1465fa5752">
+<h2>Masala Fries</h2>
+<p class="price">₹139</p>
+<button>Order Now</button>
+</div>
+
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0">
+<h2>Crispy Fries</h2>
+<p class="price">₹119</p>
+<button>Order Now</button>
+</div>
+
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5">
+<h2>Mexican Fries</h2>
+<p class="price">₹229</p>
+<button>Order Now</button>
+</div>
+
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877">
+<h2>Spicy Fries</h2>
+<p class="price">₹179</p>
+<button>Order Now</button>
+</div>
+
+
+
+</div>
+
+
+</body>
+</html>

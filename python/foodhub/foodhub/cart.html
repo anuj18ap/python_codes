@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Bite - Cart</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #fff3e8;
+            margin: 0;
+        }
+
+        header {
+            background: #d95716;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 28px;
+        }
+
+        .cart {
+            width: 80%;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #d95716;
+            text-align: center;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        button {
+            background: #d95716;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .remove {
+            background: red;
+        }
+
+        .total {
+            text-align: right;
+            margin-top: 25px;
+            font-size: 22px;
+            color: #d95716;
+        }
+
+        .checkout {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>🍽 FOOD BITE</header>
+
+<div class="cart">
+
+    <h2>🛒 My Cart</h2>
+
+    <div id="cartItems"></div>
+
+    <div class="total">
+        Total: ₹<span id="total">0</span>
+    </div>
+
+    <button class="checkout" onclick="checkout()">
+        Proceed to Checkout
+    </button>
+
+</div>
+
+<script>
+
+let cart = [
+    {name: "Pizza", price: 00, qty: 1},
+    {name: "Sandwich", price: 00, qty: 1},
+    {name: "Burger", price: 00, qty: 1},
+    {name: "French Fries", price: 00, qty: 1},
+    {name: "Cold Drink", price: 00, qty: 1},
+    {name: "Pasta", price: 00, qty: 1},
+    {name: "Lassi", price: 00, qty: 1},
+    {name: "Combo", price: 00, qty: 1},
+    {name: "Ice Cream", price: 00, qty: 1}
+];
+
+function showCart() {
+
+    let html = "";
+    let total = 0;
+
+    cart.forEach((item, i) => {
+
+        total += item.price * item.qty;
+
+        html += `
+            <div class="item">
+
+                <div>
+                    <b>${item.name}</b><br>
+                    ₹${item.price}
+                </div>
+
+                <div>
+                    <button onclick="changeQty(${i}, -1)">−</button>
+
+                    ${item.qty}
+
+                    <button onclick="changeQty(${i}, 1)">+</button>
+                </div>
+
+                <button class="remove"
+                    onclick="removeItem(${i})">
+                    Remove
+                </button>
+
+            </div>
+        `;
+    });
+
+    document.getElementById("cartItems").innerHTML =
+        html || "<p>Your cart is empty!</p>";
+
+    document.getElementById("total").innerText = total;
+}
+
+function changeQty(i, value) {
+
+    cart[i].qty += value;
+
+    if (cart[i].qty <= 0) {
+        cart.splice(i, 1);
+    }
+
+    showCart();
+}
+
+function removeItem(i) {
+    cart.splice(i, 1);
+    showCart();
+}
+
+function checkout() {
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    localStorage.setItem("foodBiteCart", JSON.stringify(cart));
+
+    localStorage.setItem(
+        "foodBiteTotal",
+        document.getElementById("total").innerText
+    );
+
+    window.location.href = "payment.html";
+}
+
+showCart();
+
+</script>
+
+</body>
+</html>

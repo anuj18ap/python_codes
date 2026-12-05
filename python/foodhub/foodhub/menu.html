@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Food Bite - Food Menu</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#fff5ef;
+    min-height:100vh;
+    position:relative;
+}
+
+/* BLURRED BACKGROUND */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+
+    background-image:
+    linear-gradient(
+        rgba(255,245,239,0.75),
+        rgba(255,245,239,0.75)
+    ),
+    url("https://images.unsplash.com/photo-1513104890138-7c749659a591");
+
+    background-size:cover;
+    background-position:center;
+    filter:blur(8px);
+    transform:scale(1.05);
+    z-index:-1;
+}
+
+/* HEADER */
+
+h1{
+    text-align:center;
+    margin:30px 0;
+    color:#ff5722;
+    font-size:45px;
+    font-weight:900;
+}
+
+/* MENU CONTAINER */
+
+.container{
+    width:95%;
+    max-width:1400px;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+
+    padding-bottom:40px;
+}
+
+/* FOOD CARD */
+
+.card{
+    background:rgba(255,255,255,0.95);
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    text-align:center;
+    padding:20px;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* FOOD IMAGES */
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+/* CATEGORY NAME */
+
+.card h2{
+    margin:15px 0 10px;
+    color:#333;
+    font-size:25px;
+}
+
+/* BUTTON */
+
+button{
+    margin-top:15px;
+    padding:12px 30px;
+    background:#ff5722;
+    color:white;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#e64a19;
+}
+
+/* TABLET */
+
+@media(max-width:900px){
+
+    .container{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    h1{
+        font-size:35px;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    .container{
+        grid-template-columns:1fr;
+        width:90%;
+    }
+
+    h1{
+        font-size:28px;
+    }
+
+    .card img{
+        height:230px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FOOD BITE HEADER -->
+
+<h1>🍽 FOOD BITE 🍽</h1>
+
+
+<!-- FOOD MENU -->
+
+<div class="container">
+
+    <!-- PIZZA -->
+
+    <div class="card">
+
+        <img
+        src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500"
+        alt="Pizza">
+
+        <h2>🍕 Pizza</h2>
+
+        <button onclick="location.href='pizza.html'">
+            Select
+        </button>
+
+    </div>
+
+
+    <!-- SANDWICH -->
+
+    <div class="card">
+
+        <img
+        src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500"
+        alt="Sandwich">
+
+        <h2>🥪 Sandwich</h2>
+
+        <button onclick="location.href='sandwich.html'">
+            Select
+        </button>
+
+    </div>
+
+
+    <!-- BURGER -->
+
+    <div class="card">
+
+        <img
+        src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500"
+        alt="Burger">
+
+        <h2>🍔 Burger</h2>
+
+        <button onclick="location.href='burger.html'">
+            Select
+        </button>
+
+    </div>
+
+
+    <!-- FRENCH FRIES -->
+
+    <div class="card">
+
+        <img
+        src="https://images.unsplash.com/photo-1576107232684-1279f390859f?w=500"
+        alt="French Fries">
+
+        <h2>🍟 French Fries</h2>
+
+        <button onclick="location.href='fries.html'">
+            Select
+        </button>
+
+    </div>
+
+
+    <!-- COLD DRINKS -->
+
+    <div class="card">
+
+        <img
+        src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=500"
+        alt="Cold Drinks">
+
+        <h2>🥤 Cold Drinks</h2>
+
+        <button onclick="location.href='drinks.html'">
+            Select
+        </button>
+
+    </div>
+
+
+    <!-- PASTA -->
+
+    <div class="card">
+
+        <img
+        src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=500"
+        alt="Pasta">
+
+        <h2>🍝 Pasta</h2>
+
+        <button onclick="location.href='pasta.html'">
+            Select
+        </button>
+
+    </div>
+
+
+    <!-- LASSI -->
+
+    <div class="card">
+
+        <img
+        src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500"
+        alt="Lassi">
+
+        <h2>🥤 Lassi</h2>
+
+        <button onclick="location.href='lassi.html'">
+            Select
+        </button>
+
+    </div>
+
+
+    <!-- COMBO -->
+
+    <div class="card">
+
+        <img
+        src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500"
+        alt="Food Combo">
+
+        <h2>🍱 Combo</h2>
+
+        <button onclick="location.href='combo.html'">
+            Select
+        </button>
+
+    </div>
+
+
+    <!-- ICE CREAM -->
+
+    <div class="card">
+
+        <img
+        src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500"
+        alt="Ice Cream">
+
+        <h2>🍨 Ice Cream</h2>
+
+        <button onclick="location.href='icecream.html'">
+            Select
+        </button>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Food Bite - Lassi Menu</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#fff5ef;
+    min-height:100vh;
+    position:relative;
+}
+
+/* BLURRED LASSI BACKGROUND */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+
+    background-image:
+    linear-gradient(
+        rgba(255,245,239,0.65),
+        rgba(255,245,239,0.65)
+    ),
+    url("https://images.unsplash.com/photo-1572490122747-3968b75cc699");
+
+    background-size:cover;
+    background-position:center;
+    filter:blur(10px);
+    transform:scale(1.05);
+    z-index:-1;
+}
+
+/* HEADER */
+
+.header{
+    text-align:center;
+    padding:25px 10px 30px;
+}
+
+.header h1{
+    color:#d95716;
+    font-size:65px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+.header h2{
+    color:#683a22;
+    font-size:38px;
+    font-weight:500;
+    letter-spacing:3px;
+    margin-top:5px;
+}
+
+/* FIRST ROW - 4 CARDS */
+
+.container{
+    max-width:1400px;
+    margin:auto;
+    padding:0 15px;
+
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+}
+
+/* SECOND ROW - 2 CARDS */
+
+.container2{
+    max-width:950px;
+    margin:22px auto 40px;
+    padding:0 15px;
+
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:22px;
+}
+
+/* CARD DESIGN */
+
+.card{
+    background:#fff;
+    border-radius:20px;
+    padding:15px 17px 18px;
+    text-align:center;
+
+    box-shadow:0 5px 20px rgba(0,0,0,0.15);
+}
+
+/* LASSI IMAGES */
+
+.card img{
+    width:100%;
+    height:210px;
+    object-fit:cover;
+    border-radius:15px;
+    display:block;
+}
+
+/* LASSI NAME */
+
+.card h3{
+    color:#302018;
+    font-size:24px;
+    font-weight:bold;
+    margin-top:16px;
+    margin-bottom:8px;
+}
+
+/* PRICE */
+
+.price{
+    color:#d95716;
+    font-size:30px;
+    font-weight:bold;
+    margin-bottom:12px;
+}
+
+/* ORDER BUTTON */
+
+button{
+    background:#df4d0b;
+    color:white;
+    border:none;
+    width:65%;
+    padding:12px 15px;
+    font-size:18px;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#b83b08;
+}
+
+/* TABLET */
+
+@media(max-width:1000px){
+
+    .container{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .container2{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .header h1{
+        font-size:45px;
+    }
+
+    .header h2{
+        font-size:28px;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    .container,
+    .container2{
+        grid-template-columns:1fr;
+        width:95%;
+    }
+
+    .header h1{
+        font-size:34px;
+    }
+
+    .header h2{
+        font-size:22px;
+    }
+
+    .card img{
+        height:230px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FOOD BITE HEADER -->
+
+<div class="header">
+
+    <h1>🥤 FOOD BITE</h1>
+
+    <h2>━━ LASSI MENU ━━</h2>
+
+</div>
+
+
+<!-- FIRST ROW -->
+
+<div class="container">
+
+    <!-- COLD COCO -->
+
+    <div class="card">
+
+        <img
+        src="https://images.unsplash.com/photo-1572490122747-3968b75cc699"
+        alt="Simple Lassi">
+
+        <h3>cold coco</h3>
+
+        <p class="price">₹59</p>
+
+        <button>Order Now</button>
+
+    </div>
+
+
+    <!-- ROSE LASSI -->
+
+    <div class="card">
+
+        <img
+        src="https://images.unsplash.com/photo-1557142046-c704a3adf364"
+        alt="Rose Lassi">
+
+        <h3>Rose Lassi</h3>
+
+        <p class="price">₹79</p>
+
+        <button>Order Now</button>
+
+    </div>
+
+
+    <!-- MANGO LASSI -->
+
+    <div class="card">
+
+        <img
+        src="https://images.unsplash.com/photo-1546173159-315724a31696"
+        alt="Mango Lassi">
+
+        <h3>Mango Lassi</h3>
+
+        <p class="price">₹89</p>
+
+        <button>Order Now</button>
+
+    </div>
+
+
+    <!-- BUTTERSCOTCH LASSI -->
+
+    <div class="card">
+
+        <img
+        src="https://images.unsplash.com/photo-1570197788417-0e82375c9371"
+        alt="Butterscotch Lassi">
+
+        <h3>Butterscotch Lassi</h3>
+
+        <p class="price">₹99</p>
+     
+         <button>Order Now</button>  
+      
+     </div>

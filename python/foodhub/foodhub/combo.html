@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Food Bite - Combo Menu</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff0e3;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* BLURRED BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background-image:
+    linear-gradient(
+        rgba(255, 239, 222, 0.78),
+        rgba(255, 239, 222, 0.78)
+    ),
+    url("https://images.unsplash.com/photo-1513104890138-7c749659a591");
+
+    background-size: cover;
+    background-position: center;
+    filter: blur(12px);
+    transform: scale(1.05);
+    z-index: -1;
+}
+
+/* HEADER */
+
+.header {
+    text-align: center;
+    padding: 25px 10px 30px;
+}
+
+.header h1 {
+    color: #e8490b;
+    font-size: 75px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.header h2 {
+    color: #4b2916;
+    font-size: 48px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-top: 5px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 1500px;
+    margin: auto;
+    padding: 0 20px;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+/* COMBO CARD */
+
+.card {
+    background: rgba(255,255,255,0.88);
+    border-radius: 22px;
+    padding: 18px;
+
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.20);
+}
+
+/* FOOD IMAGE */
+
+.card img {
+    width: 50%;
+    height: 290px;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+/* COMBO DETAILS */
+
+.details {
+    flex: 1;
+    text-align: left;
+}
+
+/* COMBO LABEL */
+
+.combo-name {
+    background: #f0440a;
+    color: white;
+    font-size: 28px;
+    font-style: italic;
+    font-weight: bold;
+    text-align: center;
+
+    padding: 10px;
+    border-radius: 30px;
+    margin-bottom: 15px;
+}
+
+/* ITEM LIST */
+
+.details ul {
+    padding-left: 25px;
+    margin-bottom: 15px;
+}
+
+.details ul li {
+    font-size: 23px;
+    color: #302018;
+    margin-bottom: 8px;
+}
+
+/* PRICE */
+
+.price {
+    display: inline-block;
+    background: #f0440a;
+    color: white;
+
+    font-size: 35px;
+    font-weight: bold;
+    padding: 10px 30px;
+
+    border-radius: 35px;
+    margin-bottom: 12px;
+}
+
+/* ORDER BUTTON */
+
+button {
+    width: 100%;
+    background: #f0440a;
+    color: white;
+
+    border: none;
+    padding: 13px 20px;
+    font-size: 22px;
+    border-radius: 35px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #bd3306;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 35px 10px;
+    color: #63371e;
+    font-size: 28px;
+    font-style: italic;
+    letter-spacing: 2px;
+}
+
+.footer span {
+    color: #e8490b;
+    font-size: 35px;
+}
+
+/* TABLET */
+
+@media(max-width: 1100px) {
+
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 55px;
+    }
+
+    .header h2 {
+        font-size: 35px;
+    }
+
+    .card img {
+        height: 250px;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+    .container {
+        grid-template-columns: 1fr;
+        padding: 0 12px;
+    }
+
+    .card {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .card img {
+        width: 100%;
+        height: 230px;
+    }
+
+    .details {
+        width: 100%;
+    }
+
+    .combo-name {
+        font-size: 24px;
+    }
+
+    .details ul li {
+        font-size: 19px;
+    }
+
+    .price {
+        font-size: 28px;
+    }
+
+    button {
+        font-size: 19px;
+    }
+
+    .header h1 {
+        font-size: 38px;
+    }
+
+    .header h2 {
+        font-size: 23px;
+    }
+
+    .footer {
+        font-size: 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <h1>♨ FOOD BITE</h1>
+
+    <h2>━━ COMBO MENU ━━</h2>
+
+</div>
+
+
+<!-- COMBO MENU -->
+
+<div class="container">
+
+    <!-- COMBO 1 -->
+
+    <div class="card">
+
+        <img
+        src="https://images.unsplash.com/photo-1513104890138-7c749659a591"
+        alt="Pizza Burger Combo">
+
+        <div class="details">
+
+            <div class="combo-name">Combo 1</div>
+
+            <ul>
+                <li>Pizza</li>
+                <li>Burger</li>
+                <li>Cold Drink</li>
+            </ul>
+
+            <div class="price">₹249</div>
+
+            <button>Order Now</button>
+
+        </div>
+
+    </div>
+
+
+    <!-- COMBO 2 -->
+
+    <div class="card">
+
+        <img
+        src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877"
+        alt="French Fries Burger Combo">
+
+        <div class="details">
+
+            <div class="combo-name">Combo 2</div>
+
+            <ul>
+                <li>French Fries</li>
+                <li>Burger</li>
+                <li>Cold Drink</li>
+            </ul>
+
+            <div class="price">₹199</div>
+
+            <button>Order Now</button>
+
+        </div>
+
+    </div>
+
+
+    <!-- COMBO 3 -->
+
+    <div class="card">
+
+        <img
+        src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601"
+        alt="Pasta Sandwich Lassi Combo">
+
+        <div class="details">
+
+            <div class="combo-name">Combo 3</div>
+
+            <ul>
+                <li>Pasta</li>
+                <li>Sandwich</li>
+                <li>Lassi</li>
+            </ul>
+
+            <div class="price">₹229</div>
+
+            <button>Order Now</button>
+
+        </div>
+
+    </div>
+
+
+    <!-- COMBO 4 -->
+
+    <div class="card">
+
+        <img
+        src="https://images.unsplash.com/photo-1579751626657-72bc17010498"
+        alt="Garlic Bread Pizza Dessert Combo">
+
+        <div class="details">
+
+            <div class="combo-name">Combo 4</div>
+
+            <ul>
+                <li>Garlic Bread</li>
+                <li>Pizza</li>
+                <li>Dessert</li>
+            </ul>
+
+            <div class="price">₹279</div>
+
+            <button>Order Now</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+    ━━ Good Food <span>♥</span> Good Mood ━━
+
+</div>
+
+</body>

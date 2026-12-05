@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Burger Menu - Food Bite</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#fff7f2;
+    position:relative;
+}
+
+
+/* Blur Background */
+
+body::before{
+
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+
+    background-image:url("https://images.unsplash.com/photo-1568901346375-23c9450c58cd");
+
+    background-size:cover;
+    background-position:center;
+
+    filter:blur(8px);
+    opacity:0.25;
+
+    z-index:-1;
+
+}
+
+
+/* Header */
+
+.header{
+
+    text-align:center;
+    padding:30px;
+    color:#d85b35;
+    font-size:35px;
+    font-weight:bold;
+
+}
+
+
+/* 3 Column */
+
+.container{
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+    padding:40px;
+
+}
+
+
+/* Card */
+
+.card{
+
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 5px 15px gray;
+
+}
+
+
+
+.card img{
+
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:15px;
+
+}
+
+
+
+.card h2{
+
+    color:#333;
+
+}
+
+
+
+.price{
+
+    color:#d85b35;
+    font-size:20px;
+    font-weight:bold;
+
+}
+
+
+
+button{
+
+    background:#d85b35;
+    color:white;
+    border:none;
+    padding:12px 30px;
+    border-radius:10px;
+    cursor:pointer;
+
+}
+
+
+
+/* Mobile */
+
+@media(max-width:700px){
+
+.container{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="header">
+
+🍔 FOOD BITE BURGER MENU 🍔
+
+</div>
+
+
+
+<div class="container">
+
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd">
+<h2>Classic Burger</h2>
+<p class="price">₹149</p>
+<button>Order Now</button>
+</div>
+
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1550547660-d9450f859349">
+<h2>Cheese Burger</h2>
+<p class="price">₹199</p>
+<button>Order Now</button>
+</div>
+
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90">
+<h2>Veg Burger</h2>
+<p class="price">₹129</p>
+<button>Order Now</button>
+</div>
+
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add">
+<h2>Paneer Burger</h2>
+<p class="price">₹229</p>
+<button>Order Now</button>
+</div>
+
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086">
+<h2>Double Patty Burger</h2>
+<p class="price">₹279</p>
+<button>Order Now</button>
+</div>
+
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1610614819513-58e34989848b">
+<h2>Chicken Burger</h2>
+<p class="price">₹299</p>
+<button>Order Now</button>
+</div>
+
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828">
+<h2>Spicy Burger</h2>
+<p class="price">₹249</p>
+<button>Order Now</button>
+</div>
+
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5">
+<h2>Mexican Burger</h2>
+<p class="price">₹319</p>
+<button>Order Now</button>
+</div>
+
+
+
+</div>
+
+
+</body>
+</html>
