@@ -7,10 +7,8 @@ b = input("Custmore type: ")
 c = int(input("Unit Consumed: "))
 d = input("Payment Status: ") 
 v= d.upper()
-if b == "Residential":
-    Energy_charges = 800
-else: 
-    Energy_charges = 1200
+rate=3
+Energy_charges=c*rate
     
 Fixed_charges = 50
 
