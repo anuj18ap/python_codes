@@ -15,7 +15,7 @@ print(b)
 print(c)
 print(d)
 
-choice = int(input("Enter a movie's number: "))
+choice = int(input("Enter a movie's name: "))
 
 if choice == 1:
     movie = "Pushpa"
@@ -71,12 +71,12 @@ r = ("2. 250")
 s = ("3. 400")
 t = ("4. 500")
 
-print (q)
+print(q)
 print(r)
 print(s)
 print(t)
 
-choose = int(input("Enter your timing number: "))
+choose = int(input("Enter your price: "))
 
 if choose == 1:
     price = 200
@@ -93,15 +93,45 @@ elif choose == 4:
 else:
     print("invalid number")
     
-print("Enter your movie's time: ",price)
+print("Enter your movie's price: ",price)
 
+price = 400
+qty = 5
+
+amount = qty * price 
+
+if qty >= 5 :
+    discount = amount * 20 / 100
+    
+elif qty >= 3:
+    discount = amount * 10 / 100
+    
+elif qty >= 2 :        
+    discount = amount * 5 / 100
+    
+else :
+    discount = 0
+    
+final_amount =  amount - discount   
+         
+print ("discount",discount)
 
 
 print("------------------------------------------------------")
 print("Custmore Details")
 print("------------------------------------------------------")
 
-print("custmore: ",name)
-print("movie: ",choice)
-print("time: ",time)
-print(" price: ",price)
+tickets = int(input("Enter your tickets: "))
+
+
+def cinema():
+    total = tickets * price 
+    print("custmore: ",name)
+    print("movie: ",choice)
+    print("time: ",time)
+    print(" price: ",price)
+    print("discount:",discount)
+    print("total:",amount)
+    print("final amount:",final_amount)
+    
+cinema()    
