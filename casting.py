@@ -1,9 +1,12 @@
-a =  1001
-b = float(a)
-c = 1.23445
-d = int(c)
-e = 
+# a = input("first: ")
+# b = input("second: ")
+
+# c = int (a) + int (b)
+
+# print("total: ",c)
+
+
+a = "hinkal"
+b = list(a)
 
 print(b)
-print(type(b))
-print(type (d))

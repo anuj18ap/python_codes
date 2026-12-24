@@ -1,43 +1,43 @@
-# def k(a,b):
-#     return a+b
+def k(a,b):
+    return a+b
 
-# print(k(10,15))
-
-
-# d = lambda a,b: a+b
-# print(d(10,15))
+print(k(10,15))
 
 
-# def fun(n):
-#     print(n,"value n")
-#     return lambda a,v : a * n + v
-
-# myfun1 = fun(2)
-# myfun2 = fun(3)
-
-# print(myfun1(11,5)) 
-# print(myfun2(11,4))
-
-# words = ["apple", "pie", "banana", "cherry"]
-# sorted_words = sorted(words, key=lambda x: len(x))
-# print(sorted_words)
+d = lambda a,b: a+b
+print(d(10,15))
 
 
-# listt = ["kuldip","hinkal","prinsi","viren"]
-# sor = sorted(listt,key= lambda x: len(x))
-# print(sor)
+def fun(n):
+    print(n,"value n")
+    return lambda a,v : a * n + v
+
+myfun1 = fun(2)
+myfun2 = fun(3)
+
+print(myfun1(11,5)) 
+print(myfun2(11,4))
+
+words = ["apple", "pie", "banana", "cherry"]
+sorted_words = sorted(words, key=lambda x: len(x))
+print(sorted_words)
 
 
-# gg =[6,1,9,4,0,4]
-# sorr = sorted(gg)
-# print(sorr)
+listt = ["kuldip","hinkal","prinsi","viren"]
+sor = sorted(listt,key= lambda x: len(x))
+print(sor)
 
 
-# for x in listt:
-#     print(len(x))
+gg =[6,1,9,4,0,4]
+sorr = sorted(gg)
+print(sorr)
 
 
-# k ="kuldip" #kuldip h viren l
+for x in listt:
+    print(len(x))
+
+
+k ="kuldip" #kuldip h viren l
 
 name = input("Enter a name: ")
 if len(name) < 5:
